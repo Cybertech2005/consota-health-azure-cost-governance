@@ -6,8 +6,7 @@ Week 6 of my Azure portfolio. A fictional regional healthcare network moved to A
 
 > **Scope note:** fictional scenario, built in a personal Azure subscription, all resources deleted afterward. Consota Health is a made-up organization. This is a cost governance exercise, not a production deployment, and it is not a claim of HIPAA compliance.
 
-## Walkthrough
-[Click here for walkthrough](ADD-LOOM-LINK-HERE)
+
 
 ## The story
 Consota Health runs 3 hospitals and 12 clinics. Radiology, Cardiology and Billing all share one Azure subscription, and nobody tags anything. When finance asks *"why did the bill jump 40%?"*, IT has no answer.
