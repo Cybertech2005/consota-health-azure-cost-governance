@@ -6,7 +6,7 @@ terraform {
     }
   }
 }
- 
+
 provider "azurerm" {
   features {}
 }
@@ -31,21 +31,21 @@ resource "azurerm_monitor_action_group" "email_alerts" {
   name                = "ag-consota-alerts-${var.yourname}"
   resource_group_name = azurerm_resource_group.main.name
   short_name          = "costalerts"
- 
+
   email_receiver {
     name                    = "owner-email"
     email_address           = var.alert_email
     use_common_alert_schema = true
   }
- 
+
   tags = var.tags
 }
 
 resource "azurerm_consumption_budget_subscription" "main" {
   name            = "budget-consota-${var.yourname}"
- subscription_id = "/subscriptions/${data.azurerm_client_config.current.subscription_id}"
-  amount     = 200
-  time_grain = "Monthly"
+  subscription_id = "/subscriptions/${data.azurerm_client_config.current.subscription_id}"
+  amount          = 200
+  time_grain      = "Monthly"
 
   time_period {
     start_date = "2026-12-01T00:00:00Z"
