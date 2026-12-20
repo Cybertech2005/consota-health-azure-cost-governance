@@ -1,5 +1,7 @@
 # Lab 06: Follow the Money: A Cloud Cost Dashboard for a Fictional Healthcare Network (Terraform)
 
+![Terraform checks](https://github.com/Cybertech2005/consota-health-azure-cost-governance/actions/workflows/terraform.yml/badge.svg)
+
 Week 6 of my Azure portfolio. A fictional regional healthcare network moved to Azure and its cloud bill is climbing fast. The question: **who is spending what, and how do we find out before the invoice arrives?**
 
 > **Scope note:** fictional scenario, built in a personal Azure subscription, all resources deleted afterward. Consota Health is a made-up organization. This is a cost governance exercise, not a production deployment, and it is not a claim of HIPAA compliance.
@@ -46,6 +48,8 @@ Azure Resource Graph ──► Workbook (tag visibility dashboard)
 
 Built in the portal after deployment: the Logic App workflow (HTTP trigger + Gmail action), the Logic App receiver on the action group, and the Workbook.
 
+**CI:** GitHub Actions runs `terraform fmt -check` and `terraform validate` on every push.
+
 ## Screenshots
 | | |
 |---|---|
@@ -82,7 +86,7 @@ Built in the portal after deployment: the Logic App workflow (HTTP trigger + Gma
 - Separate budgets per department (Radiology, Cardiology, Billing)
 - Add a **Forecasted** budget alert to warn before the overspend happens
 - Add a cost-by-service chart to the Workbook
-- Add GitHub Actions to run `terraform fmt`, `validate` and `plan` on every push
+- Extend the GitHub Actions workflow to run `terraform plan` against Azure using OIDC login (no stored secrets)
 - In a real healthcare environment, keep audit logs much longer than 30 days
 
 <details>
